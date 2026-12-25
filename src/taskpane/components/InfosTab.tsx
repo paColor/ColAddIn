@@ -19,7 +19,6 @@
  ********************************************************************************/
 
 import { ActionButton, Image, IStackItemStyles, IStackTokens, Link, Stack, Text } from "@fluentui/react";
-import React = require("react");
 import { ShowMsg } from "./MessageWin";
 
 export interface InfosTabProps {}

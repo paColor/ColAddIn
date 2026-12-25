@@ -1,38 +1,29 @@
-import "office-ui-fabric-react/dist/css/fabric.min.css";
+import "@fluentui/react/dist/css/fabric.min.css";
 import App from "./components/App";
-import { AppContainer } from "react-hot-loader";
-import * as React from "react";
-import * as ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { initializeIcons } from "@fluentui/react/lib/Icons";
 import Config from "./Configs/Config";
-/* global AppContainer, Component, document, Office, module, require */
+/* global document, Office */
 
 initializeIcons();
 
-let isOfficeInitialized = false;
-
 const title = "Coloriƨation";
+const container = document.getElementById("container");
 
-const render = (Component) => {
-  // window.localStorage.clear();
-  const c = Config.LoadCurrentConfigObj();
-  ReactDOM.render(
-    <AppContainer>
-      <Component title={title} isOfficeInitialized={isOfficeInitialized} storedConf={c}/>
-    </AppContainer>,
-    document.getElementById("container")
-  );
-};
-
-/* Render application after Office initializes */
-Office.initialize = () => {
-  isOfficeInitialized = true;
-  render(App);
-};
-
-if ((module as any).hot) {
-  (module as any).hot.accept("./components/App", () => {
-    const NextApp = require("./components/App").default;
-    render(NextApp);
-  });
+if (!container) {
+  throw new Error("Le conteneur de l'application est introuvable.");
 }
+
+const root = createRoot(container);
+
+const render = (isOfficeInitialized: boolean) => {
+  const c = Config.LoadCurrentConfigObj();
+  root.render(<App title={title} isOfficeInitialized={isOfficeInitialized} storedConf={c} />);
+};
+
+Office.onReady()
+  .then(() => render(true))
+  .catch((error) => {
+    console.error(error);
+    render(false);
+  });

@@ -21,7 +21,6 @@
 import { DefaultButton, Dialog, DialogFooter, DialogType } from '@fluentui/react';
 import { useBoolean } from '@fluentui/react-hooks';
 import { useState } from 'react';
-import React = require('react');
 
 let hideDialog: boolean; 
 let showMsgWin: () => void;
