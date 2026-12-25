@@ -18,7 +18,6 @@
  *                                                                              *
  ********************************************************************************/
 
-import * as React from "react";
 import { DefaultButton, DefaultPalette, IButtonStyles, IStackItemStyles, IStackStyles, IStackTokens, Stack, Text, TooltipHost } from "@fluentui/react";
 import { useId } from '@fluentui/react-hooks';
 import CommandButton from "./CommandButton";
@@ -33,7 +32,6 @@ export interface PhonTabProps {
     colPhons: (conf: Config) => void; // Coloriser les phonèmes
     colNoir: (conf: Config) => void; // remettre en noir
 }
-
 const stackTokens: IStackTokens = { 
     childrenGap: 3,
     padding: 2,
@@ -132,7 +130,6 @@ const phonList = [
     [["p",  "[p]",  "papa"],          ["ks",  "[ks]",  "rixe"],     ["w",   "[w]",   "kiwi"]],
     [["b",  "[b]",  "bébé"],          ["gz",  "[gz]",  "examen"]],
 ]
-
 
 
 export default function PhonTab(props: PhonTabProps) {
@@ -418,5 +415,3 @@ export default function PhonTab(props: PhonTabProps) {
       </div>
     )
 }
-  
-  

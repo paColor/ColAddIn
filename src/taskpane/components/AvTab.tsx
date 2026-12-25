@@ -19,7 +19,7 @@
  ********************************************************************************/
 
 import { Checkbox, ChoiceGroup, ICheckboxStyles, IChoiceGroupOption, ISeparatorStyles, IStackTokens, Separator, Stack } from "@fluentui/react";
-import React = require("react");
+import type * as React from "react";
 import Config from "../Configs/Config";
 import { IllMode } from "../Configs/PhonConfig";
 

@@ -18,7 +18,6 @@
  *                                                                              *
  ********************************************************************************/
 
-import * as React from "react";
 import { IButtonStyles, IconButton, IIconProps, ImageFit} from "@fluentui/react";
 
 export interface CommandButtonProps {
@@ -26,7 +25,6 @@ export interface CommandButtonProps {
     iconSrc: string;
     onClick: () => void;
 }
-
 const iconSize = 40;
 
 const customIconButStyles: IButtonStyles = { 
@@ -54,4 +52,3 @@ export default function CommandButton (props: CommandButtonProps) {
     )
 
 }
-  

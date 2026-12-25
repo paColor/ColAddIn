@@ -1,9 +1,12 @@
 {
   "compilerOptions": {
-    "target": "es5",
-    "module": "commonjs",
-    "jsx": "react",
+    "target": "es2017",
+    "module": "esnext",
+    "jsx": "react-jsx",
     "moduleResolution": "node",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
     "sourceMap": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
@@ -15,12 +18,8 @@
     "noUnusedLocals": true,
     "downlevelIteration": true,
     "lib": [
-      "es7",
+      "es2017",
       "dom"
-    ],
-    "pretty": true,
-    "typeRoots": [
-      "node_modules/@types"
     ]
   },
   "exclude": [
