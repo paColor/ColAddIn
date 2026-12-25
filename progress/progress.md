@@ -26,3 +26,6 @@
 
 - User confirmed in Word that the ribbon button is disabled when no text is selected and becomes enabled when text is selected. This is expected behavior and resolves the reported issue.
 - Rechecked the modernization changes: `npm run lint`, `npx tsc --noEmit`, `npm run build:dev`, and `npm run validate` all passed.
+- Rechecked the production build on Node 22: `npm run build` passed with only Webpack bundle-size warnings. No tracked CI or deployment workflow needed a Node version update.
+- Pushed `chore/modernize-stack` at `6a322b5` and merged it into the default branch, `master`, via [PR #1](https://github.com/paColor/ColAddIn/pull/1).
+- Switched the local checkout to `master` and fast-forwarded it to match `origin/master` at merge commit `bb4c21f`.
